@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wesley L. — Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f7f7f5;
+      --text: #111111;
+      --text-secondary: #666666;
+      --text-tertiary: #999999;
+      --border: rgba(0,0,0,0.12);
+      --border-strong: rgba(0,0,0,0.25);
+      --accent: #111111;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111111;
+        --bg-secondary: #1a1a1a;
+        --text: #f0f0f0;
+        --text-secondary: #999999;
+        --text-tertiary: #666666;
+        --border: rgba(255,255,255,0.1);
+        --border-strong: rgba(255,255,255,0.2);
+        --accent: #f0f0f0;
+      }
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-secondary);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrapper {
+      max-width: 780px;
+      margin: 32px auto;
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .nav-logo { font-size: 15px; font-weight: 500; }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      list-style: none;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      font-size: 13px;
+      padding: 8px 18px;
+      border: 0.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text);
+      transition: background 0.15s;
+    }
+
+    .nav-cta:hover { background: var(--bg-secondary); }
+
+    /* HERO */
+    .hero {
+      padding: 60px 28px 48px;
+      text-align: center;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 440px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      padding: 11px 28px;
+      background: var(--text);
+      color: var(--bg);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.15s;
+    }
+
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-secondary {
+      padding: 11px 28px;
+      border: 0.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      color: var(--text);
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+
+    .btn-secondary:hover { background: var(--bg-secondary); }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .stat {
+      padding: 20px;
+      text-align: center;
+      border-right: 0.5px solid var(--border);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num { font-size: 24px; font-weight: 500; }
+
+    .stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+    /* SECTIONS */
+    .section { padding: 36px 28px; border-bottom: 0.5px solid var(--border); }
+
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .service-card {
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      background: var(--bg);
+      transition: border-color 0.15s;
+    }
+
+    .service-card:hover { border-color: var(--border-strong); }
+
+    .service-icon {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .service-name { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+
+    .service-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 14px; }
+
+    .service-price { font-size: 14px; font-weight: 500; }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .project-card {
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+
+    .project-card:hover { border-color: var(--border-strong); }
+
+    .project-thumb {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+
+    .project-info { padding: 14px; }
+
+    .project-name { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+
+    .project-type { font-size: 12px; color: var(--text-secondary); }
+
+    /* TESTIMONIALS */
+    .testimonial {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 10px;
+    }
+
+    .testimonial:last-child { margin-bottom: 0; }
+
+    .testimonial-text {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .testimonial-author { display: flex; align-items: center; gap: 10px; }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: #1e40af;
+      flex-shrink: 0;
+    }
+
+    .author-name { font-size: 13px; font-weight: 500; }
+
+    .author-biz { font-size: 12px; color: var(--text-secondary); }
+
+    /* CONTACT */
+    .contact-section {
+      padding: 48px 28px;
+      text-align: center;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .contact-section h2 { font-size: 24px; font-weight: 500; margin-bottom: 10px; }
+
+    .contact-section p { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; }
+
+    .contact-email {
+      font-size: 15px;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 2px;
+      transition: border-color 0.15s;
+    }
+
+    .contact-email:hover { border-color: var(--text); }
+
+    .contact-form {
+      max-width: 420px;
+      margin: 28px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 0.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--text); }
+
+    .contact-form textarea { height: 100px; resize: vertical; }
+
+    /* FOOTER */
+    footer {
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* MOBILE */
+    @media (max-width: 600px) {
+      .wrapper { margin: 0; border-radius: 0; border-left: none; border-right: none; }
+      .hero h1 { font-size: 26px; }
+      .nav-links { display: none; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .stat-num { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">Wesley L.</span>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="mailto:wesleylogong@gmail.com" class="nav-cta">Hire me</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-tag">FREELANCE WEB DEVELOPER</p>
+    <h1>Websites that help<br>small businesses grow</h1>
+    <p>I build fast, professional Shopify stores and websites for small businesses. Clean design, quick turnaround, no technical headaches.</p>
+    <div class="hero-btns">
+      <a href="#work"><button class="btn-primary">See my work</button></a>
+      <a href="#contact"><button class="btn-secondary">Get a free quote</button></a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <p class="stat-num">48hr</p>
+      <p class="stat-label">Average delivery</p>
+    </div>
+    <div class="stat">
+      <p class="stat-num">$199+</p>
+      <p class="stat-label">Starting price</p>
+    </div>
+    <div class="stat">
+      <p class="stat-num">100%</p>
+      <p class="stat-label">Satisfaction rate</p>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <p class="section-title">SERVICES</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <p class="service-name">Shopify store</p>
+        <p class="service-desc">Custom storefront, product setup, payment integration, mobile ready</p>
+        <p class="service-price">From $299</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <p class="service-name">Business website</p>
+        <p class="service-desc">Landing page, contact form, mobile friendly, fast loading</p>
+        <p class="service-price">From $199</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✏️</div>
+        <p class="service-name">Website redesign</p>
+        <p class="service-desc">Modernise your existing site, improve look and conversions</p>
+        <p class="service-price">From $249</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section" id="work">
+    <p class="section-title">RECENT WORK</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-thumb" style="background: #f5f0e8;">🛍️</div>
+        <div class="project-info">
+          <p class="project-name">ARCO Home Goods</p>
+          <p class="project-type">Shopify store — lifestyle brand</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb" style="background: #e8f5ee;">✂️</div>
+        <div class="project-info">
+          <p class="project-name">Studio Mara Salon</p>
+          <p class="project-type">Business website + booking</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb" style="background: #fdf3e3;">🍕</div>
+        <div class="project-info">
+          <p class="project-name">Napoli Kitchen</p>
+          <p class="project-type">Restaurant website + menu</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb" style="background: #fbeaf0;">👗</div>
+        <div class="project-info">
+          <p class="project-name">Rêve Clothing</p>
+          <p class="project-type">Shopify store — fashion brand</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <p class="section-title">WHAT CLIENTS SAY</p>
+    <div class="testimonial">
+      <p class="testimonial-text">"Wesley had our Shopify store live in under 48 hours. It looks incredible and we started getting orders the same day. Worth every penny."</p>
+      <div class="testimonial-author">
+        <div class="avatar">SC</div>
+        <div>
+          <p class="author-name">Sarah C.</p>
+          <p class="author-biz">Owner, Rêve Clothing</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <p class="testimonial-text">"Our old website was embarrassing. The new one looks professional and our phone hasn't stopped ringing since it went live."</p>
+      <div class="testimonial-author">
+        <div class="avatar">MT</div>
+        <div>
+          <p class="author-name">Marco T.</p>
+          <p class="author-biz">Owner, Napoli Kitchen</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <h2>Ready to grow your business online?</h2>
+    <p>Get in touch today. I'll respond within a few hours.</p>
+    <a href="mailto:wesleylogong@gmail.com" class="contact-email">wesleylogong@gmail.com</a>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <input type="text" placeholder="Your name" required />
+      <input type="email" placeholder="Your email" required />
+      <input type="text" placeholder="What do you need? (e.g. Shopify store, business website)" />
+      <textarea placeholder="Tell me a bit about your business..."></textarea>
+      <button type="submit" class="btn-primary" style="width:100%; padding: 12px;">Send message</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Wesley L. — Web Developer</span>
+    <span>wesleylogong@gmail.com</span>
+    <span>© 2026</span>
+  </footer>
+
+</div>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = 'Message sent!';
+    btn.disabled = true;
+    e.target.reset();
+    setTimeout(() => {
+      btn.textContent = 'Send message';
+      btn.disabled = false;
+    }, 3000);
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
